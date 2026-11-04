@@ -25,3 +25,13 @@ vim.api.nvim_set_hl(0, "NvimTreeGitFileRenamedHL", { fg = "#73c991" })
 vim.api.nvim_set_hl(0, "GitSignsAdd", { fg = "#73c991" })
 vim.api.nvim_set_hl(0, "GitSignsChange", { fg = "#e2c08d" })
 vim.api.nvim_set_hl(0, "GitSignsDelete", { fg = "#c74e39" })
+
+o.autowriteall = true
+vim.api.nvim_create_autocmd({ "InsertLeave", "TextChanged", "FocusLost", "BufLeave" }, {
+  callback = function(ev)
+    local b = ev.buf
+    if vim.bo[b].modified and vim.bo[b].buftype == "" and vim.api.nvim_buf_get_name(b) ~= "" and not vim.bo[b].readonly then
+      vim.api.nvim_buf_call(b, function() vim.cmd("silent! write") end)
+    end
+  end,
+})
