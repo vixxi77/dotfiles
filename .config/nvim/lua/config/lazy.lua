@@ -18,13 +18,14 @@ require("lazy").setup({
       hijack_cursor = true,
       update_focused_file = { enable = true },
       renderer = {
+        highlight_git = "name",
         icons = {
           show = { file = false, folder = false, folder_arrow = true, git = false },
           glyphs = { folder = { arrow_closed = ">", arrow_open = "v" } },
         },
         indent_markers = { enable = true },
       },
-      git = { enable = false },
+      git = { enable = true, ignore = false },
       filters = { dotfiles = false, custom = { "^.git$" } },
     },
   },
@@ -41,6 +42,37 @@ require("lazy").setup({
         auto_insert = true,
       },
       diff_opts = { layout = "vertical" },
+    },
+  },
+
+  {
+    "nvim-telescope/telescope.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    cmd = "Telescope",
+    opts = {
+      defaults = {
+        prompt_prefix = "> ",
+        selection_caret = "> ",
+        layout_strategy = "horizontal",
+        layout_config = { width = 0.9, preview_width = 0.55 },
+      },
+    },
+  },
+
+  {
+    "lewis6991/gitsigns.nvim",
+    event = { "BufReadPre", "BufNewFile" },
+    cmd = "Gitsigns",
+    opts = {
+      signs = {
+        add = { text = "+" },
+        change = { text = "~" },
+        delete = { text = "_" },
+        topdelete = { text = "-" },
+        changedelete = { text = "~" },
+        untracked = { text = "+" },
+      },
+      signcolumn = true,
     },
   },
 

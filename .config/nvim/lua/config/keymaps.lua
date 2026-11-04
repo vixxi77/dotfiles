@@ -6,6 +6,22 @@ end
 map("n", "<leader>e", "<cmd>NvimTreeToggle<cr>")
 map("n", "<leader>E", "<cmd>NvimTreeFindFile<cr>")
 
+map("n", "<C-p>", "<cmd>Telescope find_files<cr>")
+map("n", "<leader>ff", "<cmd>Telescope find_files<cr>")
+map("n", "<leader>fg", "<cmd>Telescope live_grep<cr>")
+map("n", "<leader>fw", "<cmd>Telescope grep_string<cr>")
+map("n", "<leader>fb", "<cmd>Telescope buffers<cr>")
+map("n", "<leader>fr", "<cmd>Telescope oldfiles<cr>")
+map("n", "<leader>fs", "<cmd>Telescope git_status<cr>")
+
+map("n", "]c", "<cmd>Gitsigns next_hunk<cr>")
+map("n", "[c", "<cmd>Gitsigns prev_hunk<cr>")
+map("n", "<leader>gp", "<cmd>Gitsigns preview_hunk<cr>")
+map("n", "<leader>gd", "<cmd>Gitsigns diffthis<cr>")
+map("n", "<leader>gr", "<cmd>Gitsigns reset_hunk<cr>")
+map("n", "<leader>gs", "<cmd>Gitsigns stage_hunk<cr>")
+map("n", "<leader>gb", "<cmd>Gitsigns blame_line<cr>")
+
 map("n", "<leader>c", "<cmd>ClaudeCode<cr>")
 map("n", "<leader>cf", "<cmd>ClaudeCodeFocus<cr>")
 map("n", "<leader>cr", "<cmd>ClaudeCode --resume<cr>")
