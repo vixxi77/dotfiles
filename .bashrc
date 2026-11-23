@@ -27,6 +27,17 @@ PS1='[\u@\h \W]\$ '
 
 export TERM=xterm-256color
 
+kicad() {
+  if [ $# -eq 0 ]; then
+    local pro=(*.kicad_pro)
+    if [ -e "${pro[0]}" ]; then
+      command kicad "${pro[0]}" &>/dev/null & disown
+      return
+    fi
+  fi
+  command kicad "$@"
+}
+
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
@@ -37,3 +48,4 @@ PROMPT_COMMAND='PS1_CMD1=$(git branch --show-current 2>/dev/null)'; PS1='\[\e[38
 . "$HOME/.cargo/env"
 
 export STM32_PRG_PATH=/home/yaye/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin
+export PATH="$HOME/.local/bin:$PATH"
