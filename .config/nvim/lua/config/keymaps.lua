@@ -14,6 +14,34 @@ map("n", "<leader>fb", "<cmd>Telescope buffers<cr>")
 map("n", "<leader>fr", "<cmd>Telescope oldfiles<cr>")
 map("n", "<leader>fs", "<cmd>Telescope git_status<cr>")
 
+-- Git log pickers. The preview lists the files a commit touched, as full
+-- paths from the repo root, then its diff; Enter opens the same in a tab
+-- instead of checking the commit out.
+local function git_show_cmd(sha)
+  return { "git", "--no-pager", "show", "--stat=200,160", "-p", "--color=always", sha }
+end
+
+local function git_log_opts()
+  local previewers = require("telescope.previewers")
+  return {
+    previewer = previewers.new_termopen_previewer({
+      get_command = function(entry) return git_show_cmd(entry.value) end,
+    }),
+    attach_mappings = function(_, pmap)
+      pmap({ "i", "n" }, "<CR>", function(prompt_bufnr)
+        local entry = require("telescope.actions.state").get_selected_entry()
+        require("telescope.actions").close(prompt_bufnr)
+        vim.cmd("tabnew")
+        vim.fn.termopen(git_show_cmd(entry.value))
+      end)
+      return true
+    end,
+  }
+end
+
+map("n", "<leader>fc", function() require("telescope.builtin").git_commits(git_log_opts()) end)
+map("n", "<leader>fC", function() require("telescope.builtin").git_bcommits(git_log_opts()) end)
+
 map("n", "]c", "<cmd>Gitsigns next_hunk<cr>")
 map("n", "[c", "<cmd>Gitsigns prev_hunk<cr>")
 map("n", "<leader>gp", "<cmd>Gitsigns preview_hunk<cr>")
